@@ -959,7 +959,9 @@ private fun CommentOverlayContent(
                     ?.let { username ->
                         Text(
                             text = "@$username",
-                            style = MaterialTheme.typography.bodyLarge,
+                            style = MaterialTheme.typography.bodyLarge.copy(
+                                textDirection = username.contentTextDirection()
+                            ),
                             color = Color.White.copy(alpha = 0.62f)
                         )
                     }
