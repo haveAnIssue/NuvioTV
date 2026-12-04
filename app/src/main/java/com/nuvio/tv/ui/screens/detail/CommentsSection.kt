@@ -91,6 +91,7 @@ import com.nuvio.tv.domain.model.TraktCommentReview
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.util.contentTextDirection
+import com.nuvio.tv.ui.util.keepLtr
 import com.nuvio.tv.ui.util.localizeEpisodeTitle
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
@@ -958,10 +959,8 @@ private fun CommentOverlayContent(
                     ?.takeIf { it.isNotBlank() }
                     ?.let { username ->
                         Text(
-                            text = "@$username",
-                            style = MaterialTheme.typography.bodyLarge.copy(
-                                textDirection = username.contentTextDirection()
-                            ),
+                            text = "@$username".keepLtr(),
+                            style = MaterialTheme.typography.bodyLarge,
                             color = Color.White.copy(alpha = 0.62f)
                         )
                     }
